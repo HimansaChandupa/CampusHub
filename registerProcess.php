@@ -1,5 +1,5 @@
 <?php
-include "connection.php";
+include "../CampusHub/includes/connection.php";
 
 $fullname = $_POST["f"];
 $studentId = $_POST["s"];

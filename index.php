@@ -18,7 +18,7 @@
     <div class="container-fluid">
         <div class="row">
 
-            <?php include 'header.php'; ?>
+            <?php include '../CampusHub/includes/header.php'; ?>
 
             <!-- background img -->
             <section class="ch-hero">
@@ -225,7 +225,7 @@
             </section>
 
 
-           <?php include 'footer.php'; ?>
+           <?php include '../CampusHub/includes/footer.php'; ?>
 
         </div>
     </div>

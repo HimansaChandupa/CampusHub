@@ -1,6 +1,6 @@
 <?php
 
-include "connection.php";
+include "../CampusHub/includes/connection.php";
 
 ?>
 
@@ -22,7 +22,7 @@ include "connection.php";
 <body class="main-body-r">
     <div class="container-fluid col-12 overflow-x-hidden">
         <div class="row">
-            <?php include 'header.php'; ?>
+            <?php include '../CampusHub/includes/header.php'; ?>
 
             <div class="container my-lg-4">
                 <div class="row g-5 align-items-start">
@@ -266,7 +266,7 @@ include "connection.php";
 
 
 
-            <?php include 'footer.php'; ?>
+            <?php include '../CampusHub/includes/footer.php'; ?>
         </div>
     </div>
 

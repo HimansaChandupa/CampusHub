@@ -14,7 +14,7 @@
 </head>
 
 <body class="mainbodya">
-    <?php include 'header.php'; ?>
+    <?php include '../CampusHub/includes/header.php'; ?>
     <div class="dash-page active" style="min-height:calc(100vh - 60px);">
 
         <!-- Sidebar -->
@@ -235,7 +235,7 @@
 
     </div>
 
-    <?php include 'footer.php'; ?>
+    <?php include '../CampusHub/includes/footer.php'; ?>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="js/bootstrap.bundle.js"></script>

@@ -14,16 +14,23 @@
 
 <body>
     <?php
-   // session_start();
+    // session_start();
 
-  //  if (isset($_SESSION["u"])) {
-   //     $data = $_SESSION["u"];
+    //  if (isset($_SESSION["u"])) {
+    //     $data = $_SESSION["u"];
 
-   // } else {
-         
-  //  }
+    // } else {
 
-    //?>
+    //  }
+
+    //
+    ?>
+
+    <?php
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    ?>
     <nav class="navbar navbar-expand-lg navbar-custom py-1 fixed-top">
         <div class="container-fluid px-5">
             <a class="navbar-brand d-flex align-items-center gap-2" href="#">

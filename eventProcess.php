@@ -1,5 +1,5 @@
 <?php
-include "connection.php";
+include "../CampusHub/includes/connection.php";
 
 $eventTitle = $_POST["et"];
 // $img = $_FILES["im"]; 

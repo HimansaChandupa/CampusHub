@@ -1,7 +1,7 @@
 <?php
 
 session_start();
-include "connection.php";
+include "../CampusHub/includes/connection.php";
 
 $email = $_POST["e"];
 $password = $_POST["p"];

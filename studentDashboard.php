@@ -1,6 +1,6 @@
 <?php
 
-include "connection.php";
+include "../CampusHub/includes/connection.php";
 
 ?>
 <!DOCTYPE html>
@@ -19,7 +19,7 @@ include "connection.php";
 </head>
 
 <body class="main-body-d">
-    <?php include 'header.php'; ?>
+    <?php include '../CampusHub/includes/header.php'; ?>
     <div class="dash-page active" style="min-height:calc(100vh - 60px);">
 
         <!-- Sidebar -->
@@ -249,7 +249,7 @@ include "connection.php";
 
     </div>
 
-    <?php include 'footer.php'; ?>
+    <?php include '../CampusHub/includes/footer.php'; ?>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="js/bootstrap.bundle.js"></script>

@@ -15,7 +15,7 @@
 </head>
 <body class="container-fluid overflow-x-hidden">
     <div class="row">
-<?php include 'header.php'; ?>
+<?php include '../CampusHub/includes/header.php'; ?>
 <div class="container py-5 page-wrapper">
     
     <header class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
@@ -191,7 +191,7 @@
 
 </div>
 
-<?php include 'footer.php'; ?>
+<?php include '../CampusHub/includes/footer.php'; ?>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="js/bootstrap.bundle.js"></script>
