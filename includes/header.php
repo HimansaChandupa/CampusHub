@@ -1,3 +1,18 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+$isLoggedIn = isset($_SESSION["user_id"], $_SESSION["role"])
+    || isset($_SESSION["u"]);
+
+$role = $_SESSION["role"] ?? "";
+
+if ($role === "" && isset($_SESSION["u"])) {
+    $role = "student";
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -13,24 +28,8 @@
 </head>
 
 <body>
-    <?php
-    // session_start();
 
-    //  if (isset($_SESSION["u"])) {
-    //     $data = $_SESSION["u"];
 
-    // } else {
-
-    //  }
-
-    //
-    ?>
-
-    <?php
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
-    ?>
     <nav class="navbar navbar-expand-lg navbar-custom py-1 fixed-top">
         <div class="container-fluid px-5">
             <a class="navbar-brand d-flex align-items-center gap-2" href="#">
@@ -44,18 +43,40 @@
 
             <div class="collapse navbar-collapse" id="campusNavbar">
                 <ul class="navbar-nav mx-auto mb-2 mb-lg-0 align-items-center gap-3">
+
                     <li class="nav-item">
-                        <a class="nav-link" aria-current="page" href="index.php"> 🏠 Home</a>
+                        <a class="nav-link" href="index.php">🏠 Home</a>
                     </li>
+
                     <li class="nav-item">
-                        <a class="nav-link" href="events.php"> 📅 Events</a>
+                        <a class="nav-link" href="events.php">📅 Events</a>
                     </li>
-                    <li class="nav-item text-center">
-                        <a class="nav-link multi-line-link" href="studentDashboard.php">👤 Student Portal</a>
+
+                    <?php if ($role === 'student'): ?>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="studentDashboard.php">
+                                👤 Student Portal
+                            </a>
+                        </li>
+
+                    <?php elseif ($role === 'admin'): ?>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="adminDashboard.php">
+                                ⚙️ Admin Portal
+                            </a>
+                        </li>
+
+                    <?php endif; ?>
+
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="announcements.php">
+                            📢 Announcements
+                        </a>
                     </li>
-                    <li class="nav-item text-center">
-                        <a class="nav-link multi-line-link" href="adminDashboard.php"> ⚙️ Admin Portal</a>
-                    </li>
+
                 </ul>
 
                 <div class="d-flex align-items-center gap-3 flex-column flex-lg-row custom-actions-wrapper">
@@ -65,21 +86,59 @@
                     </div>
 
                     <div class="position-relative mx-2">
-                        <i class="bi bi-bell notification-icon fs-4"></i>
-                        <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle notification-badge">
-                            <span class="visually-hidden">New alerts</span>
-                        </span>
+                        <a href="announcements.php"
+                            class="text-decoration-none"
+                            aria-label="View announcements">
+
+                            <i class="bi bi-bell notification-icon fs-4"></i>
+
+                            <span class="position-absolute top-0 start-100
+                     translate-middle p-1 bg-danger
+                     border border-light rounded-circle
+                     notification-badge">
+                                <span class="visually-hidden">
+                                    View announcements
+                                </span>
+                            </span>
+
+                        </a>
                     </div>
 
-                    <div class="portal-switcher-btn d-flex align-items-center gap-2 ps-2 pe-4 py-1">
-                        <button class="btn portal-btn student-portal-btn fw-bold " id="registerbtn" type="button" onclick="ChangeBtn();">
-                            <i class="bi bi-person-circle fs-5"> <span id="btnText"> Wellcome </span> </i>
+                    <div class="portal-switcher-btn d-flex align-items-center gap-2 ps-2 pe-2 py-1">
 
-                        </button>
-                        <!-- <button class="btn portal-btn student-portal-btn fw-bold d-none" id="registerbtn02" type="button">
-                           <i class="bi bi-person-circle fs-5"> Welcome </i>
-                           
-                        </button> -->
+                        <?php if ($isLoggedIn): ?>
+
+                            <span class="fw-bold">
+                                <i class="bi bi-person-circle fs-5"></i>
+
+                                <?php
+                                if ($role === "admin") {
+                                    echo "Admin";
+                                } elseif ($role === "student") {
+                                    echo "Student";
+                                } else {
+                                    echo "Welcome";
+                                }
+                                ?>
+                            </span>
+
+                            <form action="logout.php" method="POST" class="m-0">
+                                <button type="submit"
+                                    class="btn btn-submit-brown fw-bold">
+                                    <i class="bi bi-box-arrow-right me-1"></i>
+                                    Logout
+                                </button>
+                            </form>
+
+                        <?php else: ?>
+
+                            <a href="register.php"
+                                class="btn btn-submit-brown fw-bold">
+                                <i class="bi bi-box-arrow-in-right me-1"></i>
+                                Login
+                            </a>
+
+                        <?php endif; ?>
 
                     </div>
                 </div>

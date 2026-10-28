@@ -113,36 +113,7 @@ include "../CampusHub/includes/connection.php";
 
                                 <!-- Row 4: Selections Containers -->
                                 <div class="row g-3 mb-3 mt-2">
-                                    <!-- Club Selection Panel -->
-
-                                    <!-- <div class="col-md-6">
-                                        <label class="selection-box-label mb-1">Club Selection</label>
-                                        <div class="selection-container-box p-3 d-flex flex-wrap gap-2 align-content-start">
-                                            <span class="badge-pill-item">Debate Society</span>
-                                            <span class="badge-pill-item">Tech Innovators</span>
-                                            <span class="badge-pill-item">Creative Arts</span>
-                                            <span class="badge-pill-item">Varsity Sports</span>
-                                        </div>
-                                    </div> -->
-                                    <!-- Event Selection Panel -->
-                                    <!-- <div class="col-md-6">
-                                        <label class="selection-box-label mb-1">Event Selection</label>
-                                        <div class="selection-container-box p-3 d-flex flex-column gap-2">
-                                            <div class="form-check custom-radio-item">
-                                                <input class="form-check-input" type="radio" name="eventSelect" id="event1">
-                                                <label class="form-check-label" for="event1">Orientation Week 2024</label>
-                                            </div>
-                                            <div class="form-check custom-radio-item">
-                                                <input class="form-check-input" type="radio" name="eventSelect" id="event2">
-                                                <label class="form-check-label" for="event2">Annual Science Fair</label>
-                                            </div>
-                                            <div class="form-check custom-radio-item">
-                                                <input class="form-check-input" type="radio" name="eventSelect" id="event3">
-                                                <label class="form-check-label" for="event3">Career Networking Gala</label>
-                                            </div>
-                                        </div>
-                                    </div> -->
-
+                                    
                                     <div class="col-md mt-3">
                                         <label class="selection-box-label">Date of Birth</label>
                                         <input type="date" class="form-control custom-input" id="dateOfBirth" placeholder="DD/MM/YYYY">
@@ -179,7 +150,7 @@ include "../CampusHub/includes/connection.php";
 
                                 <!-- Submit Button -->
                                 <button type="button" class="btn btn-submit-brown w-100 py-3 mb-3" onclick="register();">Create Account</button>
-                                <button type="submit" class="btn btn-submit-brown02 w-100 py-3 mb-3 " onclick="changeView();">Sign in</button>
+                                <button type="submit" class="btn btn-submit-brown02 w-100 py-3 mb-3 " onclick="changeView();">Sign in ( Admin / Student )</button>
 
                                 <!-- Footer Terms -->
                                 <p class="terms-text text-center mb-0">
@@ -202,27 +173,27 @@ include "../CampusHub/includes/connection.php";
                                     </div>
 
                                 </div>
-                                
+
                                 <form>
                                     <?php
-                                $email = "";
-                                $password = "";
+                                    $email = "";
+                                    $password = "";
 
-                                if(isset($_COOKIE["email"])){
-                                    $email = $_COOKIE["email"];
-                                }
-                                if(isset($_COOKIE["password"])){
-                                    $password = $_COOKIE["password"];
-                                }
+                                    if (isset($_COOKIE["email"])) {
+                                        $email = $_COOKIE["email"];
+                                    }
+                                    if (isset($_COOKIE["password"])) {
+                                        $password = $_COOKIE["password"];
+                                    }
 
-                                ?>
+                                    ?>
                                     <!-- Row 1: Name and ID -->
                                     <div class="row g-3 mb-3">
                                         <div class="col-12">
                                             <label class="selection-box-label mb-3"> Email </label>
                                             <input type="text" value="<?php echo $email; ?>" class="form-control custom-input mb-2" placeholder="Email Address" id="email2" required>
                                         </div>
-                                        <div class="col=12">
+                                        <div class="col-12">
                                             <label class="selection-box-label mb-3"> Password </label>
                                             <input type="password" value="<?php echo $password; ?>" class="form-control custom-input mb-2" placeholder="**********" id="password2" required>
                                         </div>
@@ -247,7 +218,10 @@ include "../CampusHub/includes/connection.php";
 
                                     <div class="container-fluid">
                                         <button type="button" class="btn btn-submit-brown col-7 py-2 mb-3 mt-2" onclick="changeView();"> Register </button>
-                                        <button type="button" class="btn btn-submit-brown01 col-4 py-2 mb-3 mt-2">Admin Login</button>
+                                        <a href="adminlogin.php"
+                                            class="btn btn-submit-brown01 col-4 py-2 mb-3 mt-2">
+                                            Admin Login
+                                        </a>
                                     </div>
 
 

@@ -1,0 +1,62 @@
+.registration-manager {
+    color: #5c3019
+}
+
+.registration-summary {
+    background: #faf1e9;
+    border: 1px solid #e7cdb8;
+    border-radius: 12px;
+    padding: 18px;
+    font-size: 14px
+}
+
+.registration-summary strong {
+    display: block;
+    font-size: 28px;
+    margin-top: 8px;
+    color: #7a3c0c
+}
+
+.registration-manager .form-control,
+.registration-manager .form-select {
+    border: 1px solid #dfbfa6;
+    border-radius: 10px;
+    padding: 12px
+}
+
+.registration-manager .form-control:focus,
+.registration-manager .form-select:focus {
+    border-color: #8b4513;
+    box-shadow: 0 0 0 .2rem #8b451326
+}
+
+.registration-refresh {
+    background: #8b4513;
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px
+}
+
+.registration-refresh:hover {
+    background: #69320e;
+    color: #fff
+}
+
+.registration-table thead th {
+    background: #f6e7da;
+    color: #653418
+}
+
+.registration-table td {
+    color: #54321d
+}
+
+.registration-cancel-btn {
+    border: 1px solid #a04d24;
+    color: #8b4513
+}
+
+.registration-cancel-btn:hover {
+    background: #8b4513;
+    color: white
+}

@@ -1,0 +1,42 @@
+<!-- Insert this inside your existing admin-workspace, replacing only the old panel-registrations placeholder. -->
+<section id="panel-registrations" class="admin-panel d-none" hidden>
+  <div class="registration-manager">
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="registration-summary">Total Registrations <strong id="registration-total">0</strong></div>
+      </div>
+      <div class="col-md-4">
+        <div class="registration-summary">Registered Students <strong id="registration-students">0</strong></div>
+      </div>
+      <div class="col-md-4">
+        <div class="registration-summary">Events with Registrations <strong id="registration-events">0</strong></div>
+      </div>
+    </div>
+    <div class="row g-3 align-items-end mb-3">
+      <div class="col-md-5"><label class="form-label" for="registration-search">Search registrations</label><input
+          class="form-control" id="registration-search" placeholder="Name, student ID, email, event..."></div>
+      <div class="col-md-5"><label class="form-label" for="registration-event-filter">Filter by event</label><select
+          class="form-select" id="registration-event-filter">
+          <option value="">All events</option>
+        </select></div>
+      <div class="col-md-2"><button type="button" class="btn registration-refresh w-100"
+          id="registration-refresh">Refresh</button></div>
+    </div>
+    <p id="registration-message" role="status" aria-live="polite"></p>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle registration-table">
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th>Student ID</th>
+            <th>Email</th>
+            <th>Event</th>
+            <th>Event Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="registration-rows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>

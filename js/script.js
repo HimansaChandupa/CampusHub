@@ -47,7 +47,7 @@ function register() {
                 document.getElementById("msg").innerHTML = "Register Successfully!";
                 document.getElementById("msg").className = "alert alert-success";
                 document.getElementById("msgdiv").className = "d-block";
-                
+
 
             } else {
                 document.getElementById("msg").innerHTML = response;
@@ -91,35 +91,94 @@ function signin() {
     request.send(form);
 }
 
+
+
 function addEvents() {
+
     var eventTitle = document.getElementById("eventTitle");
-    var img = document.getElementById("img");
     var eventDate = document.getElementById("eventDate");
     var eventDescription = document.getElementById("eventDescription");
+    var img = document.getElementById("img");
+
+    var msgdiv = document.getElementById("msgdiv");
+    var msg = document.getElementById("msg");
+
+    function showMessage(message, success = false) {
+        msgdiv.classList.remove("d-none");
+
+        msg.classList.remove("alert-danger", "alert-success");
+        msg.classList.add(success ? "alert-success" : "alert-danger");
+
+        msg.textContent = message;
+    }
+
+    if (eventTitle.value.trim() === "") {
+        showMessage("Please Enter Event Title");
+        return;
+    }
+
+    if (eventDate.value === "") {
+        showMessage("Please Select Event Schedule Date");
+        return;
+    }
+
+    if (eventDescription.value.trim() === "") {
+        showMessage("Please Enter Event Description");
+        return;
+    }
 
     var form = new FormData();
-    form.append("et", eventTitle.value);
-    // form.append("im", img.files[0]); 
+
+    form.append("et", eventTitle.value.trim());
     form.append("ed", eventDate.value);
-    form.append("d", eventDescription.value);
+    form.append("d", eventDescription.value.trim());
+
+    // Append selected image
+    if (img.files.length > 0) {
+        form.append("im", img.files[0]);
+    }
 
     var request = new XMLHttpRequest();
 
     request.onreadystatechange = function () {
-        if (request.readyState == 4 && request.status == 200) {
-            var response = request.responseText;
-            if (response == "success") {
-                document.getElementById("msg").innerHTML = "Event Added Successfully!";
-                document.getElementById("msg").className = "alert alert-success";
-                document.getElementById("msgdiv").className = "d-block";
+
+        if (request.readyState === 4) {
+
+            if (request.status === 200 &&
+                request.responseText.trim() === "success") {
+
+                showMessage("Event Added Successfully!", true);
+
+                // Clear fields
+                eventTitle.value = "";
+                eventDate.value = "";
+                eventDescription.value = "";
+                img.value = "";
+
+                // Refresh dashboard statistics
+                setTimeout(function () {
+                    window.location.reload();
+                }, 1500);
+
             } else {
-                document.getElementById("msg").innerHTML = response;
-                document.getElementById("msgdiv").className = "d-block";
+                showMessage(
+                    request.responseText.trim() ||
+                    "Unable to save event. Please try again."
+                );
             }
         }
     };
 
-    // MOVE THESE INSIDE THE FUNCTION BELOW THE HANDLER
     request.open("POST", "eventProcess.php", true);
     request.send(form);
 }
+
+
+
+// success: function (response) {
+//     if (response.trim() === "success") {
+//         window.location.href = "studentDashboard.php";
+//     } else {
+//         alert(response);
+//     }
+// }

@@ -1,45 +1,97 @@
+
 <?php
-
-session_start();
-include "../CampusHub/includes/connection.php";
-
-$email = $_POST["e"];
-$password = $_POST["p"];
-$rememberMe = $_POST["r"];
-
-
-
-if (empty($email)) {
-    echo ("Please Enter Your Email");
-} elseif (strlen($email) > 100) {
-    echo ("Email Address must Contain Lower Than 100");
-} else if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    echo ("Invalide Email Format");
-} else if (empty($password)) {
-    echo ("Please Enter Your password");
-} elseif (empty($password)) {
-    echo ("Please Enter Your Password");
-} elseif (strlen($password) < 8 || strlen($password) > 20) {
-    echo ("Password Must Contain 8 - 20 Characters");
-    
-} else {
-    $rs = Database::search("SELECT * FROM `student` WHERE `email` = '" . $email . "' AND `password` = '" . $password . "'");
-    $n = $rs->num_rows;
-
-    if ($n == 1) {
-        echo ("success");
-        $d = $rs->fetch_assoc();
-        $_SESSION["u"] = $d;
-
-        if ($rememberMe == "true") {
-            setcookie("email", $email, time() + (60 * 60 * 24 * 365));
-            setcookie("password", $password, time() + (60 * 60 * 24 * 365));
-        } else {
-            setcookie("email", "", -1);
-            setcookie("password", "", -1);
-        }
-    } else {
-        echo ("Invalide Email or Password");
-    }
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
 }
+
+require_once __DIR__ . "/includes/connection.php";
+
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    http_response_code(405);
+    exit("Invalid request.");
+}
+
+$email = trim($_POST["e"] ?? "");
+$password = $_POST["p"] ?? "";
+$rememberMe = $_POST["r"] ?? "";
+
+if ($email === "") {
+    exit("Please Enter Your Email");
+}
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    exit("Invalid Email Format");
+}
+
+if ($password === "") {
+    exit("Please Enter Your Password");
+}
+
+Database::setUpConnection();
+$conn = Database::$connection;
+
+// Get student login and profile
+$stmt = $conn->prepare(
+    "SELECT
+        u.user_id,
+        u.student_id,
+        u.email,
+        u.password_hash,
+        u.role,
+        s.id,
+        s.fullname
+     FROM users u
+     INNER JOIN student s
+        ON s.id = u.student_id
+     WHERE u.email = ?
+       AND u.role = 'student'
+     LIMIT 1"
+);
+
+$stmt->bind_param("s", $email);
+$stmt->execute();
+
+$result = $stmt->get_result();
+$user = $result->fetch_assoc();
+
+$stmt->close();
+
+// Verify hashed password
+if (!$user || !password_verify($password, $user["password_hash"])) {
+    exit("Invalid Email or Password");
+}
+
+// Regenerate session after authentication
+session_regenerate_id(true);
+
+// Correct login session
+$_SESSION["user_id"] = (int)$user["user_id"];
+$_SESSION["student_id"] = (int)$user["student_id"];
+$_SESSION["role"] = "student";
+
+// Preserve compatibility with older pages
+$_SESSION["u"] = [
+    "id" => (int)$user["student_id"],
+    "fullname" => $user["fullname"],
+    "email" => $user["email"]
+];
+
+// Remember email only
+if ($rememberMe === "true") {
+    setcookie("email", $email, [
+        "expires" => time() + (86400 * 365),
+        "path" => "/",
+        "secure" => !empty($_SERVER["HTTPS"]) &&
+            $_SERVER["HTTPS"] !== "off",
+        "httponly" => true,
+        "samesite" => "Lax"
+    ]);
+} else {
+    setcookie("email", "", [
+        "expires" => time() - 3600,
+        "path" => "/"
+    ]);
+}
+
+echo "success";
 ?>
